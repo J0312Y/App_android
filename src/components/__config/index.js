@@ -2,7 +2,7 @@
  * Outputs queried addresses from an input string.
  * @author LMK
  * @updated Oct 2025
- * @Developed_by TSINA Simon Joeldy
+ * @Developed_by TSINA Simon Joeldy and SnackeyesD
  */
 
 import {Dimensions} from 'react-native';

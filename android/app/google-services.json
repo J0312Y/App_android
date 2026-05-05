@@ -1,0 +1,29 @@
+{
+  "project_info": {
+    "project_number": "988725543184",
+    "project_id": "bonresto-26f15",
+    "storage_bucket": "bonresto-26f15.firebasestorage.app"
+  },
+  "client": [
+    {
+      "client_info": {
+        "mobilesdk_app_id": "1:988725543184:android:66522e61eff92cb6386595",
+        "android_client_info": {
+          "package_name": "com.bhojon_customer_ap"
+        }
+      },
+      "oauth_client": [],
+      "api_key": [
+        {
+          "current_key": "AIzaSyCLiyzgaavFhp18rjEcfjhGImj3hFMeyRU"
+        }
+      ],
+      "services": {
+        "appinvite_service": {
+          "other_platform_oauth_client": []
+        }
+      }
+    }
+  ],
+  "configuration_version": "1"
+}
