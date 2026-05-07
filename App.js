@@ -9,7 +9,7 @@
  * @__modify_meta design,api,pattern,updated RN Version, Redux
  */
 import 'react-native-gesture-handler';
-import React, {Component} from 'react';
+import React, {Component, useEffect} from 'react';
 import {View, Image, LogBox, Platform, StatusBar} from 'react-native';
 import NavigationComp from './src/components/NavigationComp';
 import {Provider} from 'react-redux';
@@ -17,6 +17,7 @@ import store from './src/redux/store';
 import {themeColor} from './src/components/__config';
 import styles from './src/components/StyleSheet';
 import {SafeAreaView} from 'react-native';
+import messaging from '@react-native-firebase/messaging';
 
 LogBox.ignoreAllLogs();
 
@@ -25,10 +26,24 @@ export default class App extends Component {
     loadSplash: Platform.OS == 'ios' ? false : true,
   };
   componentDidMount = () => {
+    messaging()
+      .getToken()
+      .then(token => {
+        console.log('🔑 MON TOKEN FCM:', token);
+      })
+      .catch(err => console.log('Erreur Token:', err));
+
     setTimeout(() => {
       this.setState({loadSplash: false});
     }, 2500);
   };
+
+  componentWillUnmount = () => {
+    if (this.splashTimer) {
+      clearTimeout(this.splashTimer);
+    }
+  };
+
   render() {
     let {loadSplash} = this.state;
     let splashBg = require('./src/assets/images/BHOJON-SPLASH.png');
