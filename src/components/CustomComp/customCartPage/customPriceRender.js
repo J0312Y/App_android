@@ -151,7 +151,9 @@ export default class CustomPriceRender extends Component {
                         shippMathod.ShippingName
                       ) {
                         this.props.changeCheckStatus(shippMathod);
-                        console.log(shippMathod, 'checking shipping method');
+                        {
+                          /**console.log(shippMathod, 'checking shipping method'); */
+                        }
                       }
                     }}>
                     <View

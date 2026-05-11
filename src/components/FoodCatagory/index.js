@@ -68,7 +68,7 @@ class FoodCatagory extends Component {
 
     OneSignal.setNotificationWillShowInForegroundHandler(
       notificationReceivedEvent => {
-        // this.onReceived(notificationReceivedEvent);
+        //this.onReceived(notificationReceivedEvent);
 
         console.log(
           'OneSignal: notification will show in foreground:',

@@ -9,8 +9,8 @@
  * @__modify_meta design,api,pattern,updated RN Version, Redux
  */
 import 'react-native-gesture-handler';
-import React, {Component, useEffect} from 'react';
-import {View, Image, LogBox, Platform, StatusBar} from 'react-native';
+import React, {Component} from 'react';
+import {View, Image, LogBox, Platform, StatusBar, Alert} from 'react-native';
 import NavigationComp from './src/components/NavigationComp';
 import {Provider} from 'react-redux';
 import store from './src/redux/store';
@@ -26,21 +26,50 @@ export default class App extends Component {
     loadSplash: Platform.OS == 'ios' ? false : true,
   };
   componentDidMount = () => {
-    messaging()
-      .getToken()
-      .then(token => {
-        console.log('🔑 MON TOKEN FCM:', token);
-      })
-      .catch(err => console.log('Erreur Token:', err));
-
     setTimeout(() => {
       this.setState({loadSplash: false});
     }, 2500);
   };
 
-  componentWillUnmount = () => {
-    if (this.splashTimer) {
-      clearTimeout(this.splashTimer);
+  requestUserPermission = async () => {
+    try {
+      const authStatus = await messaging().requestPermission();
+      const enabled =
+        authStatus === messaging.AuthorizationStatus.AUTHORIZED ||
+        authStatus === messaging.AuthorizationStatus.PROVISIONAL;
+
+      if (enabled) {
+        console.log('Authorization autorisées:', authStatus);
+      } else {
+        console.log('Notification rejected ', enabled);
+      }
+
+      const customer_fcm_key = await messaging().getToken();
+      console.log('Le fameux token tant attendu ', customer_fcm_key);
+
+      this.setState({fcmToken: customer_fcm_key});
+      // le back-end va prendre dans sa gueule
+
+      // Check si firebase a refais le token
+      this.customerTokenRefresh = messaging().onTokenRefresh(newToken => {
+        console.log('Cet utiisateur a un nouveau token ', newToken);
+        this.setState({fcmToken: newToken});
+        // envoi au backend du token
+      });
+
+      // Test interne
+      this.testMessaging = messaging().onMessage(async remoteMessage => {
+        console.log('Un message en foreground est arrivé ', remoteMessage);
+        Alert.alert(
+          remoteMessage.notification?.title || 'Une nouvelle notification ',
+          remoteMessage.notification?.body || 'Un corps vide ',
+        );
+      });
+    } catch (error) {
+      console.error(
+        'Fire-base a un putain de problème, je deviens de plus en plus hystérique',
+        error,
+      );
     }
   };
 

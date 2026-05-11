@@ -457,10 +457,12 @@ class MyCart extends Component {
 }
 
 const mapStateToProps = state => {
-  console.log(
+  /**
+   * console.log(
     state.food.shippinginfo.shippingInfo,
     'food.shippinginfo.shippingInfo9900990',
   );
+   */
   return {
     theme: state.theme,
     cart: state.cart,

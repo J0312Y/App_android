@@ -11,7 +11,7 @@ export const {width, height} = Dimensions.get('window');
 
 export const config_app = {
   app_name: 'Bonresto',
-  base_url: 'localhost:8088/Bonresto/api/android',
+  base_url: 'https://bonresto.lamuka-tech.com/api/android',
   one_signaiID: 'b5d9f0df-e9be-4b16-a80f-0d4927dac97b',
 };
 

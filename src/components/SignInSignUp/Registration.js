@@ -38,6 +38,7 @@ import Modal from 'react-native-modalbox';
 import CustomIcon from '../CustomComp/customSingleItem/CustomIcon';
 import CustomFoodText from '../CustomComp/customSingleItem/CustomFoodText';
 import CustomToastComp from '../CustomComp/CustomToastComp';
+import messaging from '@react-native-firebase/messaging';
 
 class Registration extends Component {
   constructor(props) {
@@ -125,57 +126,69 @@ class Registration extends Component {
       });
     }
   };
-  getUserInfo = () => {
+  getUserInfo = async () => {
     Keyboard.dismiss();
     this.props.loaderEnable(true);
-    this.startTimer();
-    NetInfo.fetch().then(state => {
-      if (state.isConnected == true) {
-        let formData = new FormData();
-        formData.append('customer_name', this.props.login.ca_name);
-        formData.append('email', this.props.login.ca_email);
-        formData.append('mobile', this.props.login.ca_mobile);
-        formData.append('password', this.props.login.ca_pass);
-        formData.append('Address', this.props.login.ca_address);
-        formData.append('favouriteaddress', this.props.login.ca_address2);
-        formData.append('UserPicture', this.props.login.imgRawDta);
-        // console.warn(this.props.login.imgRawDta);
 
-        fetch(`${config_app.base_url}/sign_up`, {
-          method: 'POST',
-          body: formData,
-        })
-          .then(response => response.json())
-          .catch(error => console.error('Error:', error))
-          .then(res => {
-            console.warn(res);
-            if (res.status == 'success') {
-              // if (res.data.is_active == 1) {
-              //   this.setState({showModal: true});
-              // } else {
-              //   this.setState({showModal: true});
-              // }
-              this.props.loaderEnable(false);
-              this.props.setUserInfo(res.data);
-              this.props.navigation.navigate('SignInSignUp');
-              // this.props.startToastActivity(
-              //   `Pin number send to your phone number`,
-              //   '1',
-              // );
-              this.props.startToastActivity(`Registration successfull !`, '1');
-            } else {
-              this.props.loaderEnable(false);
-              this.props.startToastActivity(res.message, '2');
-            }
-          });
-      } else {
-        this.props.loaderEnable(false);
-        this.props.startToastActivity(
-          `Please Check Your Network Connection`,
-          '2',
-        );
-      }
-    });
+    try {
+      const customer_token = await messaging().getToken();
+      console.log("Le token du l'utilisateur ", customer_token);
+
+      this.startTimer();
+      NetInfo.fetch().then(state => {
+        if (state.isConnected == true) {
+          let formData = new FormData();
+          formData.append('customer_name', this.props.login.ca_name);
+          formData.append('email', this.props.login.ca_email);
+          formData.append('mobile', this.props.login.ca_mobile);
+          formData.append('password', this.props.login.ca_pass);
+          formData.append('Address', this.props.login.ca_address);
+          formData.append('favouriteaddress', this.props.login.ca_address2);
+          formData.append('UserPicture', this.props.login.imgRawDta);
+          formData.append('token', customer_token);
+          // console.warn(this.props.login.imgRawDta);
+
+          fetch(`${config_app.base_url}/sign_up`, {
+            method: 'POST',
+            body: formData,
+          })
+            .then(response => response.json())
+            .catch(error => console.error('Error:', error))
+            .then(res => {
+              console.warn(res);
+              if (res.status == 'success') {
+                // if (res.data.is_active == 1) {
+                //   this.setState({showModal: true});
+                // } else {
+                //   this.setState({showModal: true});
+                // }
+                this.props.loaderEnable(false);
+                this.props.setUserInfo(res.data);
+                this.props.navigation.navigate('SignInSignUp');
+                // this.props.startToastActivity(
+                //   `Pin number send to your phone number`,
+                //   '1',
+                // );
+                this.props.startToastActivity(
+                  `Registration successfull !`,
+                  '1',
+                );
+              } else {
+                this.props.loaderEnable(false);
+                this.props.startToastActivity(res.message, '2');
+              }
+            });
+        } else {
+          this.props.loaderEnable(false);
+          this.props.startToastActivity(
+            `Please Check Your Network Connection`,
+            '2',
+          );
+        }
+      });
+    } catch (error) {
+      console.error('Une merde vient de surgir ', error);
+    }
   };
 
   sendVerificationNumber = () => {
