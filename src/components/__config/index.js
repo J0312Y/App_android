@@ -12,7 +12,7 @@ export const {width, height} = Dimensions.get('window');
 export const config_app = {
   app_name: 'Bonresto',
   base_url: 'https://bonresto.lamuka-tech.com/api/android',
-  one_signaiID: 'b5d9f0df-e9be-4b16-a80f-0d4927dac97b',
+  one_signaiID: '78ed384b-6ad2-47d0-9b57-c944ee4a2470',
 };
 
 export const fontFamilies = {
